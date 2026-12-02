@@ -1,3 +1,4 @@
+const lista = document.querySelector("#lista");
 const titulo = document.getElementById("titulo");
 const aviso = document.querySelector(".aviso");
 
@@ -67,14 +68,6 @@ tarea.setAttribute("title", "Tarea de practica");
 console.log(tarea.dataset.id); // "42"
 console.log(tarea.getAttribute("title"));
 
-const lista = document.querySelector("#lista");
-const item = document.createElement("li");
-item.classList.add("tarea");
-item.textContent = "Construir DOM";
-lista.append(item);
-
-item.remove();
-
 // PRATICA 2 - TRANSFORMAR
 
 // 1. Cambiar el titulo sin usar innerHTML
@@ -97,3 +90,67 @@ lista.lastElementChild.remove();
 
 // 5. Verificar el arbol en DevTools (pestaña Elements)
 console.log("Tareas en la lista:", lista.children.length);
+
+//2. parte
+
+const lista4 = document.querySelector("#lista");
+const item = document.createElement("li");
+item.classList.add("tarea");
+item.textContent = "Construir DOM";
+lista4.append(item);
+
+item.remove();
+
+const lista2 = document.querySelector("#lista");
+lista2.addEventListener("click", (evento) => {
+    console.log(evento.type);
+    console.log(evento.target);
+    console.log(evento.currentTarget);
+});
+
+document.querySelector("#lista")
+.addEventListener("click", () => {
+    console.log("El click llego a la lista")
+});
+
+const lista3 = document.querySelector("#lista");
+lista3.addEventListener("click", (evento) => {
+    const boton = evento.target.closest("button");
+    if (!boton || !lista3.contains(boton)) return;
+    const item = boton.closest("li");
+    if (item) item.remove();
+});
+
+document.querySelectorAll("#lista li").forEach((li) => {
+    const btn = document.createElement("button");
+    btn.textContent = "Eliminar";
+    li.append(btn);
+});
+
+// FORMULARIO: agregar tareas nuevas
+const formulario = document.querySelector("#formulario-tareas");
+const campo2 = document.querySelector("#campo-tarea");
+const mensaje = document.querySelector("#mensaje-error");
+
+formulario.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const texto = campo2.value.trim();
+    if (!texto) {
+        mensaje.textContent = "Escriba una tarea";
+        campo2.focus();
+        return;
+    }
+    mensaje.textContent = "";
+
+    const nueva = document.createElement("li");
+    nueva.classList.add("tarea");
+    nueva.textContent = texto;
+
+    const btn = document.createElement("button");
+    btn.textContent = "Eliminar";
+    nueva.append(btn);
+
+    lista.append(nueva);
+    campo2.value = "";
+    campo2.focus();
+});
